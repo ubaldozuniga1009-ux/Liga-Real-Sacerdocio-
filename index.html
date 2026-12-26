@@ -18,7 +18,7 @@ button{flex:1;max-width:160px;padding:14px 6px;background:none;border:0;border-b
 button[aria-pressed=true]{border-color:var(--o);color:var(--o)}
 button:focus-visible{outline:2px solid #fff;outline-offset:-4px}
 #tira{display:flex;gap:1px;overflow-x:auto;background:#d5dae8}
-#tira div.k{flex:1 0 132px;background:#fff;padding:8px;text-align:center;font-size:13px;color:var(--s)}
+#tira div.k{flex:0 0 220px;background:#fff;padding:8px;text-align:center;font-size:13px;color:var(--s)}
 .k p{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:5px;color:var(--t);font-weight:700}
 .k .l{width:32px;height:32px}
 header{background:linear-gradient(105deg,var(--n) 55%,var(--a));color:#fff;padding:36px 0;overflow:hidden}
@@ -106,4 +106,16 @@ const escudo=i=>{const d=document.createElement("div");d.innerHTML=eq(i);return 
 tira.innerHTML=P.map(([f,h,a,b,x,y])=>`<div class="k">${f.split(" ").slice(0,2).join(" ")}, ${h}<p>${escudo(a)}${x===null?"vs":x+" - "+y}${escudo(b)}</p></div>`).join("");
 mini.innerHTML=[...tb.rows].map((r,n)=>{const e=r.cells[1].firstElementChild;return `<div class="r${n>9?" x":""}"><b>${n+1}</b>${e.querySelector(".l").outerHTML}<span>${e.lastElementChild.firstChild.textContent}</span><b>${r.cells[9].textContent}</b></div>`}).join("");
 eqs.innerHTML=Object.keys(E).map(eq).join("");
+
+
+
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+tira.innerHTML=tira.innerHTML.repeat(4);
+let x=0,antes=0,pausa=0;
+const parar=()=>pausa=performance.now()+3000;
+["pointerdown","pointermove","touchstart","touchmove","wheel"].forEach(ev=>tira.addEventListener(ev,parar,{passive:true}));
+const mover=t=>{const mitad=tira.children[tira.children.length/2].offsetLeft-tira.children[0].offsetLeft;
+if(t<pausa)x=tira.scrollLeft;else{x+=Math.min(t-antes,50)*.04;if(x>=mitad)x-=mitad;tira.scrollLeft=x}
+antes=t;requestAnimationFrame(mover)};
+requestAnimationFrame(mover)}
 </script></body></html>
