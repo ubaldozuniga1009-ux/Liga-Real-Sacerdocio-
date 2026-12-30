@@ -105,7 +105,7 @@ const L={"12": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAYEBAUEB
 // id: [nombre, tribu, color]
 const E={1:["Judá","","#1546d8"],2:["Rubén","","#d81515"],3:["Aser","","#7410a8"],4:["José","","#000"],5:["Isacar","","#9433c4"],6:["Dan","","#14318c"],7:["Benjamín","","#a0481c"],8:["Simeón","","#c99a10"],9:["Gad","","#e8720c"],10:["Leví","","#a80f0f"],11:["Zabulón","","#10757a"],12:["Neftalí","","#e9e9e9"]};
 // [fecha, hora, local, visitante, golesLocal, golesVisitante]  (null = sin jugar)
-const P=[["Lunes 28 de diciembre","6:00 p.m.",8,6,null,null],["Lunes 28 de diciembre","7:00 p.m.",12,2,null,null],["Lunes 28 de diciembre","8:00 p.m.",4,5,null,null],["Lunes 28 de diciembre","9:00 p.m.",3,1,null,null],["Lunes 28 de diciembre","10:00 p.m.",11,10,null,null],["Lunes 28 de diciembre","11:00 p.m.",9,7,null,null]];
+const P=[["Lunes 28 de diciembre","6:00 p.m.",8,6,2,1],["Lunes 28 de diciembre","7:00 p.m.",12,2,1,1],["Lunes 28 de diciembre","8:00 p.m.",4,5,6,0],["Lunes 28 de diciembre","9:00 p.m.",3,1,2,3],["Lunes 28 de diciembre","10:00 p.m.",11,10,1,1],["Lunes 28 de diciembre","11:00 p.m.",9,7,3,1]];
 const eq=i=>{const [n,t,c]=E[i],ini=n.replace(/^Iglesia (del )?/,"").split(" ").filter(w=>w.length>1&&w!="de").map(w=>w[0]).join("").slice(0,2);
 return `<div class="e">${L[i]?`<img class="l" src="${L[i]}" alt="">`:`<span class="l" style="background:${c};color:${i==12?"#000":"#fff"}">${ini}</span>`}<div>${n}<small>${t}</small></div></div>`};
 const S={};for(const i in E)S[i]={i,pj:0,g:0,e:0,p:0,f:0,c:0,pts:0};
@@ -121,7 +121,7 @@ cd.textContent=`Faltan ${t/86400|0}d ${t%86400/3600|0}h ${t%3600/60|0}m ${t%60}s
 document.querySelectorAll("tbody tr,.m").forEach((e,i)=>e.style.animationDelay=(i%12)*.08+"s");
 // Goleadores: ["Nombre del jugador", número de equipo, goles]
 const GOL=[];
-s2.innerHTML=GOL.length?GOL.sort((a,b)=>b[2]-a[2]).map(([n,t,g])=>`<div class="m">${eq(t)}<div class="c">${g}</div><div>${n}</div></div>`).join(""):"<p>Los goleadores aparecerán después de la primera fecha.</p>";
+s2.innerHTML=GOL.length?GOL.sort((a,b)=>b[2]-a[2]).map(([n,t,g])=>`<div class="m">${eq(t)}<div class="c">${g}</div><div>${n}</div></div>`).join(""):"<p>Aún no se han registrado los goleadores.</p>";
 const prox=P.find(p=>p[4]===null);
 if(prox){const [f,h,a,b]=prox;dest.innerHTML=`Próximo partido, ${f.toLowerCase()}<div class="m">${eq(a)}<div class="c">${h}</div>${eq(b)}</div>`}else dest.hidden=true;
 function forma(i){return P.filter(p=>p[4]!==null&&(p[2]==i||p[3]==i)).slice(-5).map(p=>{const d=p[2]==i?p[4]-p[5]:p[5]-p[4],l=d>0?"G":d<0?"P":"E";return `<span class="f ${l}">${l}</span>`}).join("")||"-"}
