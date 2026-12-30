@@ -125,7 +125,7 @@ const reloj=()=>{let t=Math.floor((ini-Date.now())/1000);if(t<=0){cd.textContent
 cd.textContent=`Faltan ${t/86400|0}d ${t%86400/3600|0}h ${t%3600/60|0}m ${t%60}s`};reloj();setInterval(reloj,1000);
 document.querySelectorAll("tbody tr,.m").forEach((e,i)=>e.style.animationDelay=(i%12)*.08+"s");
 // Goleadores: ["Nombre del jugador", número de equipo, goles]
-const GOL=[["Levy", 1, 2], ["Alexis", 9, 2], ["Robido", 12, 1], ["Moisés Meneses", 2, 1], ["Aristo", 4, 1], ["Erick", 4, 1], ["Niño", 4, 1], ["Moisés Bell", 4, 1], ["Kelly", 4, 1], ["Yamir", 3, 1], ["Garcés", 3, 1], ["Yamar", 11, 1], ["Gilberto", 10, 1], ["Jesús", 7, 1], ["Azael", 9, 1], ["Jeancarlos", 6, 1], ["Luis Brown", 8, 1], ["Saturnino Ávila", 8, 1]];
+const GOL=[["Levy", 1, 2], ["Alexis", 9, 2], ["Robido", 12, 1], ["Moisés Meneses", 2, 1], ["Aristo", 4, 1], ["Erick", 4, 1], ["Niño", 4, 1], ["Moisés Bell", 4, 1], ["Kelly", 4, 1], ["Yamir", 3, 1], ["Garcés", 3, 1], ["Yamar", 11, 1], ["Gilberto", 10, 1], ["Jesús", 7, 1], ["Azael", 9, 1], ["Jeancarlos", 6, 1], ["Luis Brown", 8, 1], ["Saturnino Ávila", 8, 1], ["Demus", 1, 1]];
 s2.innerHTML=GOL.length?GOL.sort((a,b)=>b[2]-a[2]).map(([n,t,g])=>`<div class="m">${eq(t)}<div class="c">${g}</div><div>${n}</div></div>`).join(""):"<p>Aún no se han registrado los goleadores.</p>";
 const prox=P.find(p=>p[4]===null);
 if(prox){const [f,h,a,b]=prox;dest.innerHTML=`Próximo partido, ${f.toLowerCase()}<div class="m">${eq(a)}<div class="c">${h}</div>${eq(b)}</div>`}else dest.hidden=true;
